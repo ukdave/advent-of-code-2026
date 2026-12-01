@@ -34,4 +34,10 @@ RSpec.describe Day1 do
       expect(subject.part1(input)).to eq(186_276)
     end
   end
+
+  describe "#part2" do
+    it "returns the product of the three least common IDs" do
+      expect(subject.part2(input)).to eq(193_050)
+    end
+  end
 end

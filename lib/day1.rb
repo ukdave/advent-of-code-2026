@@ -9,4 +9,13 @@ class Day1
          .map { it.first.to_i }
          .reduce(&:*)
   end
+
+  def part2(input)
+    input.lines(chomp: true)
+         .tally
+         .sort_by(&:last)
+         .first(3)
+         .map { it.first.to_i }
+         .reduce(&:*)
+  end
 end
