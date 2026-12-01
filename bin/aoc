@@ -1,0 +1,16 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+usage = "Usage: #{File.basename($PROGRAM_NAME)} DAY"
+day = ARGV.first
+
+abort usage unless ARGV.one? && day&.match?(/\A[1-9]\d*\z/)
+
+require_relative "../lib/day#{day}"
+
+solver = Object.const_get("Day#{day}").new
+input = File.read(File.expand_path("../inputs/day#{day}.txt", __dir__))
+parts = %i[part1 part2].select { |part| solver.respond_to?(part) }
+abort "Day #{day} has no implemented parts" if parts.empty?
+
+parts.each { |part| puts solver.public_send(part, input) }
