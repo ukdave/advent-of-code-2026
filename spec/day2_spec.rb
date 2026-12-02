@@ -27,4 +27,26 @@ RSpec.describe Day2 do
       expect(subject.distance("r", "r")).to eq(6)
     end
   end
+
+  describe "#part2" do
+    test_cases = [["rybryb", 32],
+                  ["vrvbvg", 33],
+                  ["groovyyoyo", 55],
+                  ["roygbvroygbvroygbv", 103]]
+    test_cases.each do |input, distance|
+      it "returns the maximum distance possible by rearranging the program (input)" do
+        expect(subject.part2(input)).to eq(distance)
+      end
+    end
+  end
+
+  describe "#sort_by_max_distance" do
+    test_cases = [%w[rybryb rrbbyy],
+                  %w[vrvbvg rvvvbg]]
+    test_cases.each do |input, output|
+      it "returns the program (input) sorted to give the maximum distance" do
+        expect(subject.sort_by_max_distance(input)).to eq(output)
+      end
+    end
+  end
 end
