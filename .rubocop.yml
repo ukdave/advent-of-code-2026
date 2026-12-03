@@ -6,6 +6,9 @@ AllCops:
   NewCops: enable
   SuggestExtensions: false
 
+Naming/MethodParameterName:
+  Enabled: false
+
 Style/Documentation:
   Enabled: false
 
@@ -19,4 +22,7 @@ RSpec/ExampleLength:
   Max: 10
 
 RSpec/NamedSubject:
+  Enabled: false
+
+RSpec/MultipleExpectations:
   Enabled: false
