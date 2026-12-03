@@ -1,20 +1,15 @@
 # frozen_string_literal: true
 
 class Day3
-  # rubocop:disable-next Metrics/MethodLength
   def part1(input)
     map = Map.new(input)
-    squares = 0
-    (0...(map.width - 1)).each do |x|
-      (0...(map.height - 1)).each do |y|
-        next unless map.tree?(x, y)
+    (0...(map.width - 1)).sum do |x|
+      (0...(map.height - 1)).sum do |y|
+        next 0 unless map.tree?(x, y)
 
-        (1...(map.width - x)).each do |size|
-          squares += 1 if map.square?(x, y, size)
-        end
+        (1...(map.width - x)).count { |size| map.square?(x, y, size) }
       end
     end
-    squares
   end
 
   class Map
