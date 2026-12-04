@@ -7,6 +7,11 @@ class Day4
     end
   end
 
+  def part2(input)
+    barcode = input.delete("\n")
+    minimum_instruction_count(barcode)
+  end
+
   def minimum_instruction_count(barcode)
     (1..barcode.length).find do |slice_size|
       rows = split_into_rows(barcode, slice_size)
