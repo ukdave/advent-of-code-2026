@@ -20,6 +20,31 @@ RSpec.describe Day4 do
     end
   end
 
+  describe "#part2" do
+    let(:input) do
+      <<~INPUT
+        rro??
+        ?g
+        ?g???
+        ??r?????
+        ??g?
+        ??
+        yy?v?o
+        ???v
+        b?g??
+        ?y??v?or
+        ????r?o
+        ??
+        ?????
+        ?r??v?r
+      INPUT
+    end
+
+    it "returns the minimum instruction count for a single giant barcode formed by concatenating the input lines" do
+      expect(subject.part2(input)).to eq(16)
+    end
+  end
+
   describe "#minimum_instruction_count" do
     test_cases = [["rgbrgbrgbr", 3],
                   ["?rv", 2],
