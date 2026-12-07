@@ -11,10 +11,23 @@ RSpec.describe Day5 do
     end
   end
 
-  describe "#reachable_values" do
-    it "returns all distinct reachable values" do
-      expect(subject.reachable_values("[1] [*2]"))
+  describe "#part2" do
+    it "returns the sum of every number reachable in any number of button presses with a maximum of 4 digits" do
+      expect(subject.part2(input)).to eq(35_332_647)
+    end
+  end
+
+  describe "#reachable_values_with_max_presses" do
+    it "returns all distinct reachable values in at most the given number of button presses" do
+      expect(subject.reachable_values_with_max_presses("[1] [*2]", max_presses: 3))
         .to contain_exactly(1, 2, 4, 11, 21, 22, 111)
+    end
+  end
+
+  describe "#reachable_values_with_max_digits" do
+    it "returns all distinct values reachable within the digit limit" do
+      expect(subject.reachable_values_with_max_digits("[1] [*2] [/2]", max_digits: 1))
+        .to contain_exactly(0, 1, 2, 4, 8)
     end
   end
 
@@ -24,8 +37,8 @@ RSpec.describe Day5 do
     let(:replace_button) { Day5::Button.parse("[1->9]") }
     let(:zero_replace_button) { Day5::Button.parse("[0->9]") }
 
-    it "generates sequences of one to three presses" do
-      sequences = subject.valid_button_sequences([append_button, multiply_button])
+    it "generates sequences of one to max_presses" do
+      sequences = subject.valid_button_sequences([append_button, multiply_button], max_presses: 3)
       expect(sequences).to contain_exactly(
         [append_button],
         [append_button, append_button],
@@ -39,7 +52,7 @@ RSpec.describe Day5 do
 
     it "only starts sequences with buttons valid as the first press" do
       sequences = subject.valid_button_sequences(
-        [multiply_button, append_button, replace_button, zero_replace_button]
+        [multiply_button, append_button, replace_button, zero_replace_button], max_presses: 3
       )
       expect(sequences).not_to be_empty
       expect(sequences).to all(satisfy { |sequence| sequence.first.valid_first_press? })
@@ -149,6 +162,18 @@ RSpec.describe Day5 do
       it "sets the value to 0 if there was only one digit" do
         microwave = described_class.new(2)
         expect(microwave.backspace.value).to eq(0)
+      end
+    end
+
+    context "when a maximum number of digits is set" do
+      it "allows button presses that result in a displayed value under the maximum number of digits" do
+        microwave = described_class.new(9, max_digits: 2)
+        expect(microwave.append(9).value).to eq(99)
+      end
+
+      it "ignores button presses that would result in a displayed value exceeding the maximum number of digits" do
+        microwave = described_class.new(9, max_digits: 1)
+        expect(microwave.append(9).value).to eq(9)
       end
     end
   end
