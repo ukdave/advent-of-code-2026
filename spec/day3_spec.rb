@@ -112,6 +112,96 @@ RSpec.describe Day3 do
     end
   end
 
+  describe "#part2" do
+    context "when the maps contain 1 non-rotated square" do
+      let(:maps) do
+        <<~MAPS
+          #...#
+          .....
+          .....
+          .....
+          #...#
+        MAPS
+          .split("\n\n")
+      end
+
+      it "returns 1" do
+        maps.each do |map|
+          expect(subject.part2(map)).to eq(1)
+        end
+      end
+    end
+
+    context "when the maps contain 1 rotated square" do
+      let(:maps) do
+        <<~MAPS
+          .#...
+          ....#
+          .....
+          #....
+          ...#.
+
+          ..#..
+          .....
+          #...#
+          .....
+          ..#..
+
+          ....#..
+          .......
+          #......
+          .......
+          ......#
+          .......
+          ..#....
+        MAPS
+          .split("\n\n")
+      end
+
+      it "returns 1" do
+        maps.each do |map|
+          expect(subject.part2(map)).to eq(1)
+        end
+      end
+    end
+
+    context "when the maps contains 6 non-rotated squares" do
+      let(:map) do
+        <<~MAP
+          #..#..#
+          .......
+          .......
+          #..#..#
+          .......
+          .......
+          #..#..#
+        MAP
+      end
+
+      it "returns 6" do
+        expect(subject.part2(map)).to eq(6)
+      end
+    end
+
+    context "when the maps contain 6 rotated squares" do
+      let(:map) do
+        <<~MAP
+          ..#....
+          ....#..
+          .#....#
+          ...#...
+          #....#.
+          ..#....
+          ....#..
+        MAP
+      end
+
+      it "returns 6" do
+        expect(subject.part2(map)).to eq(6)
+      end
+    end
+  end
+
   describe Day3::Map do
     subject(:map) { described_class.new(input) }
 
@@ -162,6 +252,34 @@ RSpec.describe Day3 do
 
       it "returns false when the square extends outside the map" do
         expect(map.square?(2, 2, 3)).to be false
+      end
+    end
+
+    describe "#rotated_square?" do
+      let(:input) do
+        <<~MAP
+          .#...
+          ....#
+          .....
+          #....
+          ...#.
+        MAP
+      end
+
+      it "returns true when all four rotated corners contain trees" do
+        expect(map.rotated_square?(1, 0, 3, 1)).to be true
+      end
+
+      it "returns false when a corner does not contain a tree" do
+        expect(map.rotated_square?(1, 0, 2, 1)).to be false
+      end
+
+      it "returns false when the square extends outside the map" do
+        expect(map.rotated_square?(1, 0, 4, 1)).to be false
+      end
+
+      it "returns false for a zero-length side" do
+        expect(map.rotated_square?(1, 0, 0, 0)).to be false
       end
     end
 
