@@ -19,20 +19,8 @@ class Day2
     result.zero? ? WAYPOINTS.length : result
   end
 
-  # rubocop:disable-next Metrics/AbcSize
   def sort_by_max_distance(input)
-    # Selection Sort - sorts by repeatedly selecting the element with the largest distance
-    # from the unsorted portion and swapping it with the first unsorted element.
-    array = "r#{input}".chars
-
-    (1...(array.length - 1)).each do |i|
-      max_dist_idx = (i...array.length).max_by do |j|
-        distance(array[i - 1], array[j])
-      end
-
-      array[i], array[max_dist_idx] = array[max_dist_idx], array[i]
-    end
-
-    array[1..].join
+    sort_rank = { "r" => 0, "v" => 1, "b" => 2, "g" => 3, "y" => 4, "o" => 5 }
+    input.chars.sort_by { |x| sort_rank[x] }.join
   end
 end
